@@ -1,0 +1,329 @@
+{
+  "info": {
+    "_postman_id": "9c4d7d2b-a1b2-4c3d-9e8f-123456789abc",
+    "name": "Library_API_Mock_Server",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET All Books",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://mock.pstmn.io/books",
+          "protocol": "https",
+          "host": ["mock", "pstmn", "io"],
+          "path": ["books"]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://mock.pstmn.io/books",
+              "protocol": "https",
+              "host": ["mock", "pstmn", "io"],
+              "path": ["books"]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"id\": 1,\n    \"title\": \"Cho toi xin mot ve di tuoi tho\",\n    \"author\": \"Nguyen Nhat Anh\",\n    \"year\": 2008,\n    \"available\": true\n  },\n  {\n    \"id\": 2,\n    \"title\": \"De Men Phieu Luu Ky\",\n    \"author\": \"To Hoai\",\n    \"year\": 1941,\n    \"available\": true\n  },\n  {\n    \"id\": 3,\n    \"title\": \"Tat Den\",\n    \"author\": \"Ngo Tat To\",\n    \"year\": 1939,\n    \"available\": false\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "GET Book By ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://mock.pstmn.io/books/1",
+          "protocol": "https",
+          "host": ["mock", "pstmn", "io"],
+          "path": ["books", "1"]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://mock.pstmn.io/books/1",
+              "protocol": "https",
+              "host": ["mock", "pstmn", "io"],
+              "path": ["books", "1"]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"id\": 1,\n  \"title\": \"Cho toi xin mot ve di tuoi tho\",\n  \"author\": \"Nguyen Nhat Anh\",\n  \"year\": 2008,\n  \"available\": true\n}"
+        }
+      ]
+    },
+    {
+      "name": "POST Create Book",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Mat Biec\",\n  \"author\": \"Nguyen Nhat Anh\",\n  \"year\": 1990,\n  \"available\": true\n}"
+        },
+        "url": {
+          "raw": "https://mock.pstmn.io/books",
+          "protocol": "https",
+          "host": ["mock", "pstmn", "io"],
+          "path": ["books"]
+        }
+      },
+      "response": [
+        {
+          "name": "201 Created",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Mat Biec\",\n  \"author\": \"Nguyen Nhat Anh\",\n  \"year\": 1990,\n  \"available\": true\n}"
+            },
+            "url": {
+              "raw": "https://mock.pstmn.io/books",
+              "protocol": "https",
+              "host": ["mock", "pstmn", "io"],
+              "path": ["books"]
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"id\": 4,\n  \"title\": \"Mat Biec\",\n  \"author\": \"Nguyen Nhat Anh\",\n  \"year\": 1990,\n  \"available\": true,\n  \"message\": \"Them sach thanh cong\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "PUT Update Book",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Cho toi xin mot ve di tuoi tho - Updated\",\n  \"author\": \"Nguyen Nhat Anh\",\n  \"year\": 2008,\n  \"available\": false\n}"
+        },
+        "url": {
+          "raw": "https://mock.pstmn.io/books/1",
+          "protocol": "https",
+          "host": ["mock", "pstmn", "io"],
+          "path": ["books", "1"]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Cho toi xin mot ve di tuoi tho - Updated\",\n  \"author\": \"Nguyen Nhat Anh\",\n  \"year\": 2008,\n  \"available\": false\n}"
+            },
+            "url": {
+              "raw": "https://mock.pstmn.io/books/1",
+              "protocol": "https",
+              "host": ["mock", "pstmn", "io"],
+              "path": ["books", "1"]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"id\": 1,\n  \"title\": \"Cho toi xin mot ve di tuoi tho - Updated\",\n  \"author\": \"Nguyen Nhat Anh\",\n  \"year\": 2008,\n  \"available\": false,\n  \"message\": \"Cap nhat sach thanh cong\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "DELETE Book",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "https://mock.pstmn.io/books/1",
+          "protocol": "https",
+          "host": ["mock", "pstmn", "io"],
+          "path": ["books", "1"]
+        }
+      },
+      "response": [
+        {
+          "name": "204 No Content",
+          "originalRequest": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "https://mock.pstmn.io/books/1",
+              "protocol": "https",
+              "host": ["mock", "pstmn", "io"],
+              "path": ["books", "1"]
+            }
+          },
+          "status": "No Content",
+          "code": 204,
+          "header": [],
+          "body": ""
+        }
+      ]
+    },
+    {
+      "name": "GET Books By Author",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://mock.pstmn.io/books?author=Nguyen%20Nhat%20Anh",
+          "protocol": "https",
+          "host": ["mock", "pstmn", "io"],
+          "path": ["books"],
+          "query": [
+            {
+              "key": "author",
+              "value": "Nguyen Nhat Anh"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://mock.pstmn.io/books?author=Nguyen%20Nhat%20Anh",
+              "protocol": "https",
+              "host": ["mock", "pstmn", "io"],
+              "path": ["books"],
+              "query": [
+                {
+                  "key": "author",
+                  "value": "Nguyen Nhat Anh"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"id\": 1,\n    \"title\": \"Cho toi xin mot ve di tuoi tho\",\n    \"author\": \"Nguyen Nhat Anh\",\n    \"year\": 2008,\n    \"available\": true\n  },\n  {\n    \"id\": 4,\n    \"title\": \"Mat Biec\",\n    \"author\": \"Nguyen Nhat Anh\",\n    \"year\": 1990,\n    \"available\": true\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "GET Books By Author - Not Found",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://mock.pstmn.io/books?author=TacGiaKhongTonTai",
+          "protocol": "https",
+          "host": ["mock", "pstmn", "io"],
+          "path": ["books"],
+          "query": [
+            {
+              "key": "author",
+              "value": "TacGiaKhongTonTai"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "404 Not Found",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://mock.pstmn.io/books?author=TacGiaKhongTonTai",
+              "protocol": "https",
+              "host": ["mock", "pstmn", "io"],
+              "path": ["books"],
+              "query": [
+                {
+                  "key": "author",
+                  "value": "TacGiaKhongTonTai"
+                }
+              ]
+            }
+          },
+          "status": "Not Found",
+          "code": 404,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"status\": 404,\n  \"message\": \"Khong tim thay sach nao cua tac gia nay\",\n  \"data\": []\n}"
+        }
+      ]
+    }
+  ]
+}
